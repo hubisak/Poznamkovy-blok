@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Online poznámkový blok</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <!-- LOGIN VIEW -->
+    <section id="loginView" class="view">
+      <div class="brand">
+        <div class="logo">📝</div>
+        <div>
+          <h1>Online poznámkový blok</h1>
+        </div>
+      </div>
+
+      <form id="loginForm" class="card auth" autocomplete="on">
+        <h2>Přihlášení</h2>
+
+        <label class="field">
+          <span>Uživatelské jméno</span>
+          <input id="username" type="text" placeholder="např. jožo" required />
+        </label>
+
+        <label class="field">
+          <span>Heslo</span>
+          <input id="password" type="password" placeholder="Vyber si své heslo..." required />
+        </label>
+
+        <button class="btn primary" type="submit">Přihlásit</button>
+
+        <p id="loginError" class="error hidden" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- APP VIEW -->
+    <section id="appView" class="view hidden">
+      <header class="topbar">
+        <div class="topbarLeft">
+          <h2>Poznámky</h2>
+          <div class="meta">
+            Přihlášen: <span id="userLabel" class="pill"></span>
+          </div>
+        </div>
+
+        <div class="topbarRight">
+          <button id="themeToggle" class="btn ghost" type="button" title="Přepnout téma">
+            🌙
+          </button>
+          <button id="logoutBtn" class="btn danger" type="button">
+            Odhlásit
+          </button>
+        </div>
+      </header>
+
+      <section class="grid">
+        <div class="card panel">
+          <div class="panelHeader">
+            <h3>Nová poznámka</h3>
+            <span class="kbd">Ctrl + Enter</span>
+          </div>
+
+          <form id="noteForm">
+            <label class="field">
+              <span>Nadpis</span>
+              <input id="noteTitle" type="text" maxlength="60" placeholder="Např. Nákupní seznam" required />
+            </label>
+
+            <label class="field">
+              <span>Text</span>
+              <textarea id="noteBody" rows="6" placeholder="Napiš poznámku..." required></textarea>
+            </label>
+
+            <div class="row">
+              <label class="field">
+                <span>Tagy</span>
+                <input id="noteTags" type="text" placeholder="např. škola, domácí, nápad" />
+              </label>
+
+              <label class="field">
+                <span>Barva</span>
+                <select id="noteColor">
+                  <option value="blue">Modrá</option>
+                  <option value="green">Zelená</option>
+                  <option value="pink">Růžová</option>
+                  <option value="violet">Fialová</option>
+                  <option value="yellow">Žlutá</option>
+                    <option value="red">červená</option>
+                </select>
+              </label>
+            </div>
+
+            <button class="btn primary" type="submit">Uložit poznámku</button>
+          </form>
+        </div>
+
+        <div class="card panel">
+          <h3>Hledat & filtrovat</h3>
+
+          <label class="field">
+            <span>Vyhledávání</span>
+            <input id="searchInput" type="text" placeholder="Hledej v názvu / textu / tagech..." />
+          </label>
+
+          <div class="row compact">
+            <label class="check">
+              <input id="showHidden" type="checkbox" />
+              <span>Zobrazit skryté</span>
+            </label>
+
+            <label class="check">
+              <input id="onlyPinned" type="checkbox" />
+              <span>Jen připnuté</span>
+            </label>
+          </div>
+
+          <div id="stats" class="stats"></div>
+
+          <div class="hr"></div>
+          </p>
+        </div>
+      </section>
+
+      <section class="notesWrap">
+        <div class="notesHeader">
+          <h3>Seznam poznámek</h3>
+        </div>
+        <div id="notesList" class="notesGrid"></div>
+      </section>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+</body>
+</html>
